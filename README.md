@@ -2,9 +2,6 @@
 
 DigiGriD: A Transparent Digital System for SC/ST Student Grievance and Disciplinary Management in Higher Education Institutions (HEIs)
 
-HEIs lack a transparent, complaint-based tracking system that can record allegations, supporting materials, reviews, and decisions.
-To address this problem, we propose DigiGriD.
-
 DigiGriD is a Streamlit web portal for managing student grievances and academic
 disciplinary cases. It supports complaint registration, evidence uploads,
 case review, respondent notices, reports, appeals, decisions, and email
@@ -23,6 +20,7 @@ notifications.
 ## Requirements
 
 - Python 3.9 or newer
+- A writable application data directory
 - SMTP credentials for email delivery
 
 ## Run locally
