@@ -3,10 +3,12 @@ This module contains basic helper functions for the DigiGriD application
 These functions are used to access case data, format timestamps, and perform other utility tasks
 '''
 # Import relevant modules
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import streamlit as st
 
 from digigrid_streamlit_config import FIELDS, SEP, SHOW_FMT, TIME_FMT, TIME_FMT
+
+INDIA_TIMEZONE = timezone(timedelta(hours=5, minutes=30))
 
 # Define a function to get the value of a field from a case
 def get(case, name):
@@ -29,7 +31,8 @@ def now():
     """Current time."""
     shift = timedelta(days=st.session_state.shift_days,
                       hours=st.session_state.shift_hours)
-    return datetime.now() + shift
+    # Keep timestamps naive to match the existing saved format and parser.
+    return datetime.now(INDIA_TIMEZONE).replace(tzinfo=None) + shift
 
 # Define a function to format a timestamp as a string
 def stamp(moment):
